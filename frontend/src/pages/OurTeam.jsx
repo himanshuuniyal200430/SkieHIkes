@@ -20,8 +20,8 @@ const GlobalStyle = () => (
   `}</style>
 );
 
-const team = [
-  {
+// const team = [
+//   {
 //     name: 'Archana Uniyal',
 //     role: 'Founder',
 //     initials: 'AU',
