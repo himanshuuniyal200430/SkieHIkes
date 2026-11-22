@@ -683,7 +683,6 @@ const Home = () => {
     <div>
       <GlobalStyle />
       <Hero />
-      <StatsBar />
       <PackagesSection />
       <HowItWorks />
       <Waypoints />
