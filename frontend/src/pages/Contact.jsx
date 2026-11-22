@@ -37,7 +37,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Visit us',
-    value: 'Uttrakhand, India',
+    value: 'Uttarakhand, India',
     sub: 'Uttarakhand, India - 248001',
   },
   {

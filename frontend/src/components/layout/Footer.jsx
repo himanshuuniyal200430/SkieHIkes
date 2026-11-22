@@ -182,7 +182,7 @@ href="https://www.instagram.com/trekskies"
                 <li className="flex items-start gap-2.5">
                   <MapPin size={14} className="text-[#C9A227] mt-1 shrink-0" />
                   <span className="text-sm text-[#F3ECDC]/55">
-                    Uttrakhand, India
+                    Uttarakhand, India
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
