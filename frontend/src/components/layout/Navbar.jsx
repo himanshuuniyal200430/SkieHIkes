@@ -54,7 +54,7 @@ const Navbar = () => {
                   `px-4 lg:px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-[#072036] text-[#FAF3E9]'
-                      : 'text-[#F3ECDC]/75 hover:text-white hover:bg-white/10'
+                      : 'text-[#072036]/70 hover:text-[#072036] hover:bg-[#072036]/5'
                   }`
                 }
               >
