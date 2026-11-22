@@ -100,7 +100,7 @@ const Footer = () => {
                 <FaFacebookF size={13} />
               </a>
               <a
-                href="https://www.instagram.com/trekskies?igsi=NGNyajNwbXJqd2Jk"
+href="https://www.instagram.com/trekskies"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#C9A227] hover:text-[#C9A227] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"

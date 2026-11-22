@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Compass } from 'lucide-react';
+import { FaInstagram } from 'react-icons/fa';
 import API from '../api/axios';
 import { useSEO } from '../hooks/useSEO';
 
@@ -24,7 +25,7 @@ const contactInfo = [
   {
     icon: Phone,
     label: 'Call us',
-    value: '+91 912345308',
+    value: '+91 94115 48183 , +91 8218418183  ',
     sub: 'Mon - Sat, 9am - 7pm',
   },
   {
@@ -44,6 +45,13 @@ const contactInfo = [
     label: 'Office hours',
     value: '9:00 AM - 7:00 PM',
     sub: 'Monday to Saturday',
+  },
+   {
+    icon: FaInstagram,
+    label: 'Follow us',
+    value: '@trekskies',
+    sub: 'Trek stories, photos & updates',
+    href: 'https://www.instagram.com/trekskies',
   },
 ];
 
@@ -129,8 +137,7 @@ const Contact = () => {
             </p>
 
             <div className="space-y-1">
-              {contactInfo.map(({ icon: Icon, label, value, sub }, i) => (
-                <div
+              {contactInfo.map(({ icon: Icon, label, value, sub, href }, i) => (                <div
                   key={label}
                   className={`mtk-fade-up flex items-start gap-4 py-4 ${
                     i < contactInfo.length - 1 ? 'border-b border-[#16342A]/10' : ''
@@ -144,7 +151,18 @@ const Contact = () => {
                     <p className="text-xs uppercase tracking-wide text-[#16342A]/45 font-semibold mb-0.5">
                       {label}
                     </p>
-                    <p className="text-sm font-medium text-[#16342A]">{value}</p>
+                                      {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-medium text-[#16342A] hover:text-[#C9A227] transition-colors"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-medium text-[#16342A]">{value}</p>
+                    )}
                     <p className="text-xs text-[#16342A]/45 mt-0.5">{sub}</p>
                   </div>
                 </div>

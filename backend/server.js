@@ -13,12 +13,35 @@ import galleryRoutes from './routes/gallery.js';
 import faqRoutes from './routes/faq.js';
 import { seedAdmin } from './controllers/adminController.js';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import compression from 'compression';
+import rateLimit from 'express-rate-limit';
 
 // __dirname equivalent in ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+// Render runs behind a proxy, needed so rate limiting sees real client IPs
+app.set('trust proxy', 1);
+
+// Security headers + gzip compression
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(compression());
+
+// Rate limiters
+const makeLimiter = (windowMinutes, max, message) =>
+  rateLimit({
+    windowMs: windowMinutes * 60 * 1000,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message },
+  });
+
+const apiLimiter = makeLimiter(15, 300, 'Too many requests, please try again later.');
+const loginLimiter = makeLimiter(15, 10, 'Too many login attempts, please try again in 15 minutes.');
+const formLimiter = makeLimiter(60, 10, 'Too many submissions, please try again later.');
 
 // Middleware
 const allowedOrigins = [
@@ -41,13 +64,16 @@ app.use(cors({
   },
   credentials: true,
 }));
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded images statically
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-
+app.use('/api', apiLimiter);
+app.post('/api/admin/login', loginLimiter);
+app.post('/api/bookings', formLimiter);
+app.post('/api/contact', formLimiter);
 // Routes
 app.use('/api/packages', packageRoutes);
 app.use('/api/bookings', bookingRoutes);
