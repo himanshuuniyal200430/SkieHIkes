@@ -31,10 +31,10 @@ const GlobalStyle = () => (
 
 const difficultyColor = (level) => {
   switch (level) {
-    case 'Easy': return { bg: '#3F6B4F1a', text: '#3F6B4F' };
-    case 'Moderate': return { bg: '#F59A1B1a', text: '#B86F0A' };
-    case 'Difficult': return { bg: '#F59A1B1a', text: '#F59A1B' };
-    default: return { bg: '#7A2E2E1a', text: '#7A2E2E' };
+        case 'Easy': return { bg: '#3F6B4F', text: '#F3ECDC' };
+    case 'Moderate': return { bg: '#B45309', text: '#F3ECDC' };
+    case 'Difficult': return { bg: '#C2410C', text: '#F3ECDC' };
+    default: return { bg: '#7A2E2E', text: '#F3ECDC' };
   }
 };
 
@@ -97,7 +97,7 @@ const Hero = ({ pkg }) => {
 
       <div className="relative z-10 h-full flex flex-col justify-end max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="text-xs bg-[#F3ECDC]/10 backdrop-blur-sm text-[#F3ECDC] font-semibold px-3 py-1">{pkg.category}</span>
+          <span className="text-xs bg-[#072036]/70 backdrop-blur-sm text-[#F3ECDC] font-semibold px-3 py-1">{pkg.category}</span>
           <span className="text-xs font-semibold px-3 py-1" style={{ backgroundColor: diffColor.bg, color: diffColor.text }}>
             {pkg.difficulty}
           </span>
