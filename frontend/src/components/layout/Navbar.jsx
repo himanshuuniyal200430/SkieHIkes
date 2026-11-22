@@ -33,14 +33,14 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#FAF3E9]/95 backdrop-blur text-[#072036] border-b border-[#072036]/10 mtk-sans">
+    <nav className="sticky top-0 z-50 bg-[#FAF3E9] text-[#072036] border-b border-[#072036]/10 shadow-sm mtk-sans">
       <NavStyle />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
 
           {/* Logo */}
           <Link to="/" className="flex items-center" aria-label="Trek Skies home">
-            <img src="/logo.png" alt="Trek Skies" className="h-12 sm:h-14 w-auto" />
+            <img src="/logo.png" alt="Trek Skies" className="h-14 sm:h-16 w-auto" />
           </Link>
 
           {/* Desktop pill navigation */}
@@ -84,7 +84,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden mtk-menu-in bg-[#072036] px-4 pb-5 pt-2 space-y-1 border-t border-white/10">
+        <div className="md:hidden mtk-menu-in bg-[#FAF3E9] px-4 pb-5 pt-3 space-y-1 border-t border-[#072036]/10">
           {[...navLinks, { name: 'Terms & Conditions', path: '/termsandconditions' }].map((link, i) => (
             <div key={link.path} className="mtk-item-in" style={{ animationDelay: `${i * 40}ms` }}>
               <NavLink
@@ -95,7 +95,7 @@ const Navbar = () => {
                   `block py-2.5 px-4 rounded-full text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-[#072036] text-[#FAF3E9]'
-                      : 'text-[#072036]/75 hover:text-[#072036]'
+                      : 'text-[#072036]/80 hover:bg-[#072036]/5 hover:text-[#072036]'
                   }`
                 }
               >
