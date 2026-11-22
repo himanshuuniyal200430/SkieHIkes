@@ -53,16 +53,12 @@ const Footer = () => {
 
           {/* Row 1 — Brand full width */}
           <div className="w-full">
-            <Link to="/" className="flex items-center gap-2.5 mb-4">
+                        <Link to="/" className="inline-block mb-4" aria-label="Trek Skies home">
               <img
-                src=""
+                src="/logo-light.png"
                 alt="Trek Skies"
-                className="w-10 h-10 rounded-full object-cover object-center flex-shrink-0 border border-[#C9A227]/40"
+                className="h-16 w-auto"
               />
-              <div className="leading-tight">
-                <p className="mtk-serif text-base text-[#F3ECDC]">Trek Skies</p>
-                <p className="text-[11px] text-[#C9A227]">Find your perfect trail</p>
-              </div>
             </Link>
 
             <p className="text-sm text-[#F3ECDC]/55 leading-relaxed mb-8 max-w-lg">

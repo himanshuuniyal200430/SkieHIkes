@@ -55,21 +55,15 @@ const Navbar = () => {
     <nav className="bg-[#16342A] text-[#F3ECDC] sticky top-0 z-50 border-b border-[#F3ECDC]/10 mtk-sans">
       <NavStyle />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5">
+                    {/* Logo */}
+          <Link to="/" className="flex items-center" aria-label="Trek Skies home">
             <img
-              src=""
+              src="/logo-light.png"
               alt="Trek Skies"
-              className="w-9 h-9 rounded-full object-cover object-center flex-shrink-0 border border-[#C9A227]/40"
+              className="h-14 w-auto"
             />
-            <div className="leading-tight">
-              <p className="mtk-serif text-sm text-[#F3ECDC]">Trek Skies</p>
-              <p className="text-[10px] text-[#C9A227] tracking-wide flex items-center gap-1">
-                <Compass size={9} /> Uttrakhand, India
-              </p>
-            </div>
           </Link>
 
           {/* Desktop Nav Links */}
