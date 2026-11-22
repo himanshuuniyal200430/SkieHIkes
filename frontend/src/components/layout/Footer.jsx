@@ -53,14 +53,13 @@ const Footer = () => {
 
           {/* Row 1 — Brand full width */}
           <div className="w-full">
-                        <Link to="/" className="inline-block mb-4" aria-label="Trek Skies home">
+            <Link to="/" className="inline-block mb-4 bg-[#FAF3E9] rounded-xl px-4 py-3" aria-label="Trek Skies home">
               <img
-                src="/logo-light.png"
+                src="/logo.png"
                 alt="Trek Skies"
-                className="h-16 w-auto"
+                className="h-14 w-auto"
               />
             </Link>
-
             <p className="text-sm text-[#F3ECDC]/55 leading-relaxed mb-8 max-w-lg">
               We believe the mountains should be accessible to everyone, exactly
               the way they want to experience them.

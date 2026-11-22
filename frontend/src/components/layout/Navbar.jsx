@@ -33,18 +33,18 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#072036]/95 backdrop-blur text-[#F3ECDC] border-b border-white/5 mtk-sans">
+    <nav className="sticky top-0 z-50 bg-[#FAF3E9]/95 backdrop-blur text-[#072036] border-b border-[#072036]/10 mtk-sans">
       <NavStyle />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
 
           {/* Logo */}
           <Link to="/" className="flex items-center" aria-label="Trek Skies home">
-            <img src="/logo-light.png" alt="Trek Skies" className="h-12 sm:h-14 w-auto" />
+            <img src="/logo.png" alt="Trek Skies" className="h-12 sm:h-14 w-auto" />
           </Link>
 
           {/* Desktop pill navigation */}
-          <div className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5">
+          <div className="hidden md:flex items-center gap-1 rounded-full border border-[#072036]/10 bg-[#072036]/5 p-1.5">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -53,7 +53,7 @@ const Navbar = () => {
                 className={({ isActive }) =>
                   `px-4 lg:px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FAF3E9] text-[#072036]'
+                      ? 'bg-[#072036] text-[#FAF3E9]'
                       : 'text-[#F3ECDC]/75 hover:text-white hover:bg-white/10'
                   }`
                 }
@@ -73,7 +73,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-[#F3ECDC]"
+            className="md:hidden text-[#072036]"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -94,8 +94,8 @@ const Navbar = () => {
                 className={({ isActive }) =>
                   `block py-2.5 px-4 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FAF3E9] text-[#072036]'
-                      : 'text-[#F3ECDC]/75 hover:text-white'
+                      ? 'bg-[#072036] text-[#FAF3E9]'
+                      : 'text-[#072036]/75 hover:text-[#072036]'
                   }`
                 }
               >
