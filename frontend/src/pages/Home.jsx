@@ -79,11 +79,9 @@ const useCountUp = (target, active, duration = 1200) => {
   return value;
 };
 
-// ─── Hero (split, collage, floating count-up badge) ──────────────
+// ─── Hero (dark navy, arch image + circle image) ─────────────────
 const Hero = () => {
   const [mounted, setMounted] = useState(false);
-  const [badgeRef, badgeInView] = useInView({ threshold: 0.5 });
-  const travelers = useCountUp(4200, badgeInView, 1400);
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 60);
@@ -91,8 +89,14 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative bg-[#F3ECDC] mtk-sans overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section
+      className="relative mtk-sans overflow-hidden text-[#FAF3E9]"
+      style={{
+        background:
+          'radial-gradient(circle at 78% 55%, rgba(245,154,27,0.10), transparent 55%), linear-gradient(180deg, #072036 0%, #0A2B4A 40%, #0B4167 100%)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 
         {/* Copy */}
         <div
@@ -100,39 +104,40 @@ const Hero = () => {
             mounted ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
           }`}
         >
-          <div className="flex items-center gap-2 text-[#F59A1B] text-sm mb-4">
-            <Compass size={16} />
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm text-[#F59A1B] mb-7">
+            <MapPin size={14} />
             Dehradun, Uttarakhand
           </div>
-          <h1 className="mtk-serif text-4xl sm:text-5xl lg:text-[3.4rem] text-[#0A2B4A] leading-[1.08] mb-5">
-            Every trail leads<br />somewhere braver.
+          <h1 className="mtk-serif font-semibold text-5xl sm:text-6xl lg:text-[4.4rem] leading-[1.05] mb-6">
+            Where the trail<br />
+            meets the <em className="italic text-[#F59A1B]">sky.</em>
           </h1>
-          <p className="text-[#0A2B4A]/65 leading-relaxed text-base mb-8 max-w-md">
-            Empower &amp; explore the journey together — for groups. 
+          <p className="text-[#A5C6E4] leading-relaxed text-base sm:text-lg mb-9 max-w-md">
+            Empower &amp; explore the journey together — for groups.
             Thousands of travelers have found their footing on India's
             most transformative trails with us.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
               to="/packages"
-              className="bg-[#F59A1B] hover:bg-[#DD8610] text-[#072036] font-semibold px-7 py-3 rounded-sm transition-colors flex items-center gap-2"
+              className="bg-[#F59A1B] hover:bg-[#DD8610] text-[#072036] font-semibold px-8 py-3.5 rounded-full transition-colors flex items-center gap-2"
             >
               Find your trek <ArrowRight size={16} />
             </Link>
             <Link
               to="/gallery"
-              className="border border-[#0A2B4A]/25 text-[#0A2B4A] hover:border-[#0A2B4A] font-semibold px-7 py-3 rounded-sm transition-colors"
+              className="border border-white/30 hover:border-white/70 text-[#FAF3E9] font-semibold px-8 py-3.5 rounded-full transition-colors"
             >
               See the gallery
             </Link>
           </div>
         </div>
 
-        {/* Image collage + floating stat badge */}
-        <div className="relative h-[420px] sm:h-[480px]">
+        {/* Arch image + circle image */}
+        <div className="relative h-[420px] sm:h-[540px] w-full max-w-[560px] mx-auto lg:mx-0 lg:ml-auto">
           <div
-            className={`absolute top-0 right-0 w-[70%] h-[75%] overflow-hidden shadow-xl transition-all duration-700 ease-out ${
-              mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            className={`absolute top-0 right-0 w-[74%] h-full overflow-hidden rounded-t-full border-[3px] border-[#D4A56A] shadow-2xl transition-all duration-700 ease-out ${
+              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
             <img
@@ -142,8 +147,8 @@ const Hero = () => {
             />
           </div>
           <div
-            className={`absolute bottom-0 left-0 w-[58%] h-[55%] overflow-hidden shadow-xl border-4 border-[#F3ECDC] transition-all duration-700 ease-out delay-150 ${
-              mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            className={`absolute left-0 bottom-[10%] w-[44%] aspect-square rounded-full overflow-hidden border-4 border-[#F59A1B] shadow-xl transition-all duration-700 ease-out delay-200 ${
+              mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
             }`}
           >
             <img
@@ -151,18 +156,6 @@ const Hero = () => {
               alt="Travelers on a trek"
               className="w-full h-full object-cover"
             />
-          </div>
-
-          <div
-            ref={badgeRef}
-            className={`absolute bottom-6 right-2 sm:right-6 bg-[#0A2B4A] text-[#F3ECDC] px-5 py-4 shadow-lg transition-all duration-700 ease-out delay-300 ${
-              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-          >
-            <p className="mtk-serif text-2xl leading-none mb-1">
-              {travelers.toLocaleString()}+
-            </p>
-            <p className="text-[11px] text-[#F3ECDC]/60 tracking-wide">travelers guided</p>
           </div>
         </div>
       </div>
