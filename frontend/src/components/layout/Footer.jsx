@@ -201,10 +201,10 @@ const Footer = () => {
                 <li className="flex items-center gap-2.5">
                   <Mail size={14} className="text-[#C9A227] shrink-0" />
                   <a
-                    href="mailto:skies@gmail.com"
+                    href="mailto:trekskiesofficial@gmail.com"
                     className="text-sm text-[#F3ECDC]/55 hover:text-[#C9A227] transition-colors break-all"
                   >
-                    trekskies01@gmail.com
+                    trekskiesofficial@gmail.com
                   </a>
                 </li>
               </ul>

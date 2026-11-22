@@ -1,5 +1,5 @@
 // Sends booking status emails using the Gmail API (HTTPS), so emails appear
-// as sent from your real Gmail account (e.g. matrikatoursandtravels3@gmail.com)
+// as sent from your real Gmail account (e.g. trekskiesofficial@gmail.com)
 // instead of a generic "noreply@" address.
 //
 // We deliberately do NOT use Nodemailer's Gmail/SMTP transport here — even
@@ -43,7 +43,7 @@ const approvedTemplate = (booking) => ({
         ${booking.adminNotes ? `<p style="background: #f9fafb; padding: 12px 16px; border-radius: 8px; font-size: 14px;"><strong>Note from our team:</strong> ${booking.adminNotes}</p>` : ''}
         <p>We're excited to have you on this trek. If you have any questions, just reply to this email.</p>
          <p><strong> Contact : +91 9027378308</strong></p>
-        <p><strong> Mail : matrikatoursandtravels3@gmail.com</strong></p>
+        <p><strong> Mail : trekskiesofficial@gmail.com</strong></p>
       </div>
     </div>
   `,
@@ -64,7 +64,7 @@ const cancelledTemplate = (booking) => ({
         <p>If you believe this is a mistake or have any questions, please reply to this email and we'll sort it out.</p>
         <p style="margin-top: 28px; color: #6b7280; font-size: 13px;">— The Matrika Team</p>
         <p><strong> Contact : +91 9027378308</strong></p>
-        <p><strong> Mail : matrikatoursandtravels3@gmail.com</strong></p>
+        <p><strong> Mail : trekskiesofficial@gmail.com</strong></p>
       </div>
     </div>
   `,
@@ -84,7 +84,7 @@ const completedTemplate = (booking) => ({
         <p>We'd love to hear about your experience. Feel free to reply with any feedback.</p>
         <p style="margin-top: 28px; color: #6b7280; font-size: 13px;">— The Matrika Team</p>
         <p><strong> Contact : +91 9027378308</strong></p>
-        <p><strong> Mail : matrikatoursandtravels3@gmail.com</strong></p>
+        <p><strong> Mail : trekskiesofficial@gmail.com</strong></p>
       </div>
     </div>
   `,
@@ -198,7 +198,7 @@ export const sendBookingStatusEmail = async (booking) => {
     const accessToken = await getAccessToken();
 
     const raw = buildRawMessage({
-      from: process.env.EMAIL_FROM, // e.g. "Matrika Treks <matrikatoursandtravels3@gmail.com>"
+      from: process.env.EMAIL_FROM, // e.g. "Matrika Treks <trekskiesofficial@gmail.com>"
       to,
       subject,
       html,

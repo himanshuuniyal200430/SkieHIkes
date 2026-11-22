@@ -30,7 +30,7 @@ const contactInfo = [
   {
     icon: Mail,
     label: 'Email us',
-    value: 'trekskies01@gmail.com',
+    value: 'trekskiesofficial@gmail.com',
     sub: 'We reply within 24 hours',
   },
   {

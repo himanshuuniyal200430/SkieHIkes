@@ -439,7 +439,7 @@ const BookingSidebar = ({ pkg, onOpenBooking }) => (
         <a href="tel:+91-1265363308" className="flex items-center gap-1.5 text-xs text-[#16342A]/60 hover:text-[#BF5B3D] transition-colors">
           <Phone size={13} /> Call us
         </a>
-        <a href="mailto:skies@gmail.com" className="flex items-center gap-1.5 text-xs text-[#16342A]/60 hover:text-[#BF5B3D] transition-colors">
+        <a href="mailto:trekskiesofficial@gmail.com" className="flex items-center gap-1.5 text-xs text-[#16342A]/60 hover:text-[#BF5B3D] transition-colors">
           <Mail size={13} /> Email us
         </a>
       </div>    </div>
