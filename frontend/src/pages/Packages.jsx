@@ -371,7 +371,7 @@ const Packages = () => {
                 <p className="text-[#0A2B4A]/45 text-sm mb-5">Try adjusting your search or filters.</p>
                 <button
                   onClick={clearFilters}
-                  className="bg-[#0A2B4A] text-[#F3ECDC] text-sm font-semibold px-6 py-2.5 rounded-sm hover:bg-[#F59A1B] transition-colors"
+                  className="bg-[#0A2B4A] text-[#F3ECDC] text-sm font-semibold px-6 py-2.5 rounded-sm hover:bg-[#F59A1B] hover:text-[#072036] transition-colors"
                 >
                   Clear filters
                 </button>
@@ -427,7 +427,7 @@ const Packages = () => {
           <div className="p-5 pt-0">
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="w-full bg-[#0A2B4A] text-[#F3ECDC] font-semibold py-3 rounded-sm hover:bg-[#F59A1B] transition-colors text-sm"
+              className="w-full bg-[#0A2B4A] text-[#F3ECDC] font-semibold py-3 rounded-sm hover:bg-[#F59A1B] hover:text-[#072036] transition-colors text-sm"
             >
               Show results
             </button>

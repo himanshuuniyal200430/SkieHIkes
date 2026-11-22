@@ -292,7 +292,7 @@ const Contact = () => {
                   <button
                     onClick={handleSubmit}
                     disabled={submitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0A2B4A] text-[#F3ECDC] font-semibold text-sm px-8 py-3 rounded-sm hover:bg-[#F59A1B] transition-colors disabled:opacity-60"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0A2B4A] text-[#F3ECDC] font-semibold text-sm px-8 py-3 rounded-sm hover:bg-[#F59A1B] hover:text-[#072036] transition-colors disabled:opacity-60"
                   >
                     {submitting ? 'Sending…' : 'Send message'}
                     <Send size={16} />
