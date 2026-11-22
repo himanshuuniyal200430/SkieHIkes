@@ -215,7 +215,7 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
 // ─── Main Packages Page ───────────────────────────────────────────
 const Packages = () => {
   useSEO({
-    title: 'Trek Packages | Tresk Skies',
+    title: 'Trek Packages | Trek Skies',
     description: 'Browse curated trek packages across Uttarakhand — from beginner-friendly trails to challenging summit treks.',
     path: '/packages',
   });

@@ -13,7 +13,7 @@ const SITE_URL = 'https://skiehikes.com';
 //
 // Usage in a page component:
 //   useSEO({
-//     title: 'Our Trek Packages | Tresk Skies',
+//     title: 'Our Trek Packages | Trek Skies',
 //     description: 'Browse curated trek packages across Uttarakhand...',
 //     path: '/packages',
 //   });

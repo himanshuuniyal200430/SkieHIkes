@@ -51,8 +51,8 @@ const initialForm = { name: '', email: '', phone: '', subject: '', message: '' }
 
 const Contact = () => {
   useSEO({
-    title: 'Contact Us | Tresk Skies',
-    description: 'Get in touch with Tresk Skies for trek and tour enquiries. Based in Dehradun, Uttarakhand.',
+    title: 'Contact Us | Trek Skies',
+    description: 'Get in touch with Trek Skies for trek and tour enquiries. Based in Dehradun, Uttarakhand.',
     path: '/contact',
   });
 

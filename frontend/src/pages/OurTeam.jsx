@@ -60,8 +60,8 @@ const GlobalStyle = () => (
 
 const OurTeam = () => {
   useSEO({
-    title: 'Meet the Team | Tresk Skies',
-    description: 'Meet the people behind Tresk Skies — the team crafting your Himalayan adventures.',
+    title: 'Meet the Team | Trek Skies',
+    description: 'Meet the people behind Trek Skies — the team crafting your Himalayan adventures.',
     path: '/our-team',
   });
 
