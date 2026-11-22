@@ -6,9 +6,9 @@ import toast from 'react-hot-toast';
 
 const GlobalStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
   `}</style>
 );
 
@@ -40,7 +40,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#16342A] flex items-center justify-center px-4 mtk-sans">
+    <div className="min-h-screen bg-[#0A2B4A] flex items-center justify-center px-4 mtk-sans">
       <GlobalStyle />
       <div
         className={`w-full max-w-md transition-all duration-500 ease-out ${
@@ -49,8 +49,8 @@ const AdminLogin = () => {
       >
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 border-2 border-[#C9A227] rounded-full flex items-center justify-center mx-auto mb-4">
-            <Compass size={28} className="text-[#C9A227]" />
+          <div className="w-16 h-16 border-2 border-[#F59A1B] rounded-full flex items-center justify-center mx-auto mb-4">
+            <Compass size={28} className="text-[#F59A1B]" />
           </div>
           <h1 className="mtk-serif text-2xl text-[#F3ECDC]">SkieHHikes Admin</h1>
           <p className="text-[#F3ECDC]/50 text-sm mt-1">Sign in to manage your tours</p>
@@ -58,10 +58,10 @@ const AdminLogin = () => {
 
         {/* Form */}
         <div className="bg-[#FBF7EC] p-8 shadow-2xl">
-          <h2 className="mtk-serif text-xl text-[#16342A] mb-6">Welcome back</h2>
+          <h2 className="mtk-serif text-xl text-[#0A2B4A] mb-6">Welcome back</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-1.5 block">
+              <label className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-1.5 block">
                 Username
               </label>
               <input
@@ -70,11 +70,11 @@ const AdminLogin = () => {
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
                 required
                 placeholder="Enter username"
-                className="w-full border border-[#16342A]/15 rounded-sm px-4 py-3 text-sm outline-none focus:border-[#BF5B3D] transition-colors text-[#16342A] placeholder:text-[#16342A]/35 bg-white"
+                className="w-full border border-[#0A2B4A]/15 rounded-sm px-4 py-3 text-sm outline-none focus:border-[#F59A1B] transition-colors text-[#0A2B4A] placeholder:text-[#0A2B4A]/35 bg-white"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-1.5 block">
+              <label className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-1.5 block">
                 Password
               </label>
               <div className="relative">
@@ -84,12 +84,12 @@ const AdminLogin = () => {
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   required
                   placeholder="Enter password"
-                  className="w-full border border-[#16342A]/15 rounded-sm px-4 py-3 pr-10 text-sm outline-none focus:border-[#BF5B3D] transition-colors text-[#16342A] placeholder:text-[#16342A]/35 bg-white"
+                  className="w-full border border-[#0A2B4A]/15 rounded-sm px-4 py-3 pr-10 text-sm outline-none focus:border-[#F59A1B] transition-colors text-[#0A2B4A] placeholder:text-[#0A2B4A]/35 bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#16342A]/35 hover:text-[#16342A]/70"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0A2B4A]/35 hover:text-[#0A2B4A]/70"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -99,7 +99,7 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#16342A] hover:bg-[#BF5B3D] text-[#F3ECDC] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60 mt-2"
+              className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60 mt-2"
             >
               {loading ? 'Signing in…' : 'Sign in'}
             </button>
@@ -108,7 +108,7 @@ const AdminLogin = () => {
 
         <p className="text-center text-[#F3ECDC]/45 text-xs mt-6">
           Back to{' '}
-          <a href="/" className="text-[#C9A227] hover:underline">
+          <a href="/" className="text-[#F59A1B] hover:underline">
             public site
           </a>
         </p>

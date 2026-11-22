@@ -14,13 +14,13 @@ import {
   Compass,
 } from 'lucide-react';
 
-// ─── Palette: pine #16342A · parchment #F3ECDC · rust #BF5B3D · gold #C9A227 ──
+// ─── Palette: pine #0A2B4A · parchment #F3ECDC · rust #F59A1B · gold #F59A1B ──
 
 const GlobalStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
 
     .mtk-scrollbar-none::-webkit-scrollbar { display: none; }
     .mtk-scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
@@ -40,7 +40,7 @@ const SECTIONS = [
         </p>
         <p>
           To lock in your spot, a non-refundable booking deposit of{' '}
-          <strong className="text-[#16342A]">₹[amount]</strong> is required, which is adjusted against your total trek cost.
+          <strong className="text-[#0A2B4A]">₹[amount]</strong> is required, which is adjusted against your total trek cost.
           The remaining balance is payable as per the schedule mentioned in your confirmation
           email.
         </p>
@@ -56,15 +56,15 @@ const SECTIONS = [
         <p>If you need to cancel a confirmed booking, refunds follow this schedule:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>
-            More than <strong className="text-[#16342A]">30 days</strong> before the trek start date — <strong className="text-[#16342A]">70%</strong>{' '}
+            More than <strong className="text-[#0A2B4A]">30 days</strong> before the trek start date — <strong className="text-[#0A2B4A]">70%</strong>{' '}
             refund of the total amount (excluding the booking deposit)
           </li>
           <li>
-            Between <strong className="text-[#16342A]">15–30 days</strong> before the trek start date —{' '}
-            <strong className="text-[#16342A]">50%</strong> refund (excluding the booking deposit)
+            Between <strong className="text-[#0A2B4A]">15–30 days</strong> before the trek start date —{' '}
+            <strong className="text-[#0A2B4A]">50%</strong> refund (excluding the booking deposit)
           </li>
           <li>
-            Less than <strong className="text-[#16342A]">15 days</strong> before the trek start date — no refund is
+            Less than <strong className="text-[#0A2B4A]">15 days</strong> before the trek start date — no refund is
             available
           </li>
         </ul>
@@ -78,7 +78,7 @@ const SECTIONS = [
     body: (
       <p>
         Need to change your dates instead of cancelling? You can reschedule up to{' '}
-        <strong className="text-[#16342A]">20 days</strong> before the trek start date, provided the new date falls
+        <strong className="text-[#0A2B4A]">20 days</strong> before the trek start date, provided the new date falls
         within the same trekking season. Rescheduling requests closer to the start date are
         handled case-by-case and are not guaranteed.
       </p>
@@ -155,7 +155,7 @@ const SECTIONS = [
     title: 'Tour Guidelines',
     body: (
       <>
-        <p className="font-semibold text-[#16342A]">Please do:</p>
+        <p className="font-semibold text-[#0A2B4A]">Please do:</p>
         <ul className="list-disc pl-5 space-y-1 mb-3">
           <li>Follow instructions from your trek leader or Trek Skies staff at all times</li>
           <li>Be on time for departures, meals, and scheduled activities</li>
@@ -163,7 +163,7 @@ const SECTIONS = [
           <li>Respect local communities, customs, and religious sites along the trail</li>
           <li>Inform your trek leader immediately of any health issue or emergency</li>
         </ul>
-        <p className="font-semibold text-[#16342A]">Please don't:</p>
+        <p className="font-semibold text-[#0A2B4A]">Please don't:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Misbehave with staff, guides, drivers, or fellow trekkers</li>
           <li>Consume alcohol or other intoxicants in a way that disrupts the group</li>
@@ -188,7 +188,7 @@ const SECTIONS = [
         <p>
           The right of admission and removal from a trek in cases of misconduct rests with
           Trek Skies, and such decisions are final. Any disputes will be subject
-          to the jurisdiction of the courts in <strong className="text-[#16342A]"> Uttarakhand</strong>.
+          to the jurisdiction of the courts in <strong className="text-[#0A2B4A]"> Uttarakhand</strong>.
         </p>
       </>
     ),
@@ -236,9 +236,9 @@ const TermsAndConditions = () => {
       <GlobalStyle />
 
       {/* Header */}
-      <div className="bg-[#16342A] py-16">
+      <div className="bg-[#0A2B4A] py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex items-center justify-center gap-2 text-[#C9A227] text-sm mb-3">
+          <div className="flex items-center justify-center gap-2 text-[#F59A1B] text-sm mb-3">
             <Compass size={15} /> Please read carefully
           </div>
           <h1 className="mtk-serif text-4xl sm:text-5xl text-[#F3ECDC] mb-3">Terms &amp; conditions</h1>
@@ -255,7 +255,7 @@ const TermsAndConditions = () => {
           {/* Sticky table of contents — replaces the click-to-expand accordion */}
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="text-xs font-semibold text-[#16342A]/45 uppercase tracking-wide mb-3">On this page</p>
+              <p className="text-xs font-semibold text-[#0A2B4A]/45 uppercase tracking-wide mb-3">On this page</p>
               <nav className="space-y-1 mtk-scrollbar-none max-h-[70vh] overflow-y-auto pr-2">
                 {SECTIONS.map((s, i) => (
                   <button
@@ -263,11 +263,11 @@ const TermsAndConditions = () => {
                     onClick={() => jumpTo(s.id)}
                     className={`w-full text-left text-sm px-3 py-2 rounded-sm transition-colors flex items-start gap-2 ${
                       active === s.id
-                        ? 'bg-[#16342A] text-[#F3ECDC] font-medium'
-                        : 'text-[#16342A]/55 hover:bg-[#16342A]/[0.05]'
+                        ? 'bg-[#0A2B4A] text-[#F3ECDC] font-medium'
+                        : 'text-[#0A2B4A]/55 hover:bg-[#0A2B4A]/[0.05]'
                     }`}
                   >
-                    <span className={active === s.id ? 'text-[#C9A227]' : 'text-[#16342A]/30'}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={active === s.id ? 'text-[#F59A1B]' : 'text-[#0A2B4A]/30'}>{String(i + 1).padStart(2, '0')}</span>
                     {s.title}
                   </button>
                 ))}
@@ -282,13 +282,13 @@ const TermsAndConditions = () => {
               return (
                 <section key={s.id} id={s.id} ref={registerRef(s.id)} className="scroll-mt-28">
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="mtk-serif text-[#C9A227] text-sm">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="w-8 h-8 rounded-full bg-[#16342A] flex items-center justify-center shrink-0">
-                      <Icon size={15} className="text-[#C9A227]" />
+                    <span className="mtk-serif text-[#F59A1B] text-sm">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="w-8 h-8 rounded-full bg-[#0A2B4A] flex items-center justify-center shrink-0">
+                      <Icon size={15} className="text-[#F59A1B]" />
                     </span>
-                    <h2 className="mtk-serif text-xl text-[#16342A]">{s.title}</h2>
+                    <h2 className="mtk-serif text-xl text-[#0A2B4A]">{s.title}</h2>
                   </div>
-                  <div className="text-sm text-[#16342A]/65 leading-relaxed space-y-2 pl-11">
+                  <div className="text-sm text-[#0A2B4A]/65 leading-relaxed space-y-2 pl-11">
                     {s.body}
                   </div>
                 </section>

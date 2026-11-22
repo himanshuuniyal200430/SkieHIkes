@@ -1,29 +1,12 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Compass } from 'lucide-react';
-// import logo from '../../assets/logo.png';
+import { Menu, X } from 'lucide-react';
 
 const NavStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
-
-    .mtk-navlink { position: relative; }
-    .mtk-navlink::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      width: 100%;
-      background: #C9A227;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s ease;
-    }
-    .mtk-navlink:hover::after,
-    .mtk-navlink.is-active::after { transform: scaleX(1); }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
 
     @keyframes mtk-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
     .mtk-menu-in { animation: mtk-menu-in 0.25s ease both; }
@@ -32,7 +15,6 @@ const NavStyle = () => (
     .mtk-item-in { animation: mtk-item-in 0.35s ease both; }
 
     @media (prefers-reduced-motion: reduce) {
-      .mtk-navlink::after { transition: none; }
       .mtk-menu-in, .mtk-item-in { animation: none; }
     }
   `}</style>
@@ -48,33 +30,31 @@ const Navbar = () => {
     { name: 'Our Team', path: '/our-team' },
     { name: 'FAQ', path: '/faq' },
     { name: 'Contact', path: '/contact' },
-    { name: 'Terms & Conditions', path: '/termsandconditions' },
   ];
 
   return (
-    <nav className="bg-[#16342A] text-[#F3ECDC] sticky top-0 z-50 border-b border-[#F3ECDC]/10 mtk-sans">
+    <nav className="sticky top-0 z-50 bg-[#072036]/95 backdrop-blur text-[#F3ECDC] border-b border-white/5 mtk-sans">
       <NavStyle />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
 
-                    {/* Logo */}
+          {/* Logo */}
           <Link to="/" className="flex items-center" aria-label="Trek Skies home">
-            <img
-              src="/logo-light.png"
-              alt="Trek Skies"
-              className="h-14 w-auto"
-            />
+            <img src="/logo-light.png" alt="Trek Skies" className="h-12 sm:h-14 w-auto" />
           </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-7">
+          {/* Desktop pill navigation */}
+          <div className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === '/'}
                 className={({ isActive }) =>
-                  `mtk-navlink text-sm font-medium transition-colors hover:text-[#F3ECDC] ${
-                    isActive ? 'is-active text-[#F3ECDC]' : 'text-[#F3ECDC]/65'
+                  `px-4 lg:px-5 py-2 rounded-full text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#FAF3E9] text-[#072036]'
+                      : 'text-[#F3ECDC]/75 hover:text-white hover:bg-white/10'
                   }`
                 }
               >
@@ -83,21 +63,13 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              to="/packages"
-              className="bg-[#BF5B3D] hover:bg-[#a94f34] text-[#F3ECDC] font-semibold text-sm px-4 py-2 rounded-sm transition-colors"
-            >
-              Explore Trips
-            </Link>
-            <Link
-              to="/gallery"
-              className="border border-[#C9A227]/60 hover:bg-[#C9A227] hover:text-[#16342A] text-[#C9A227] font-semibold text-sm px-4 py-2 rounded-sm transition-colors"
-            >
-              Watch Gallery
-            </Link>
-          </div>
+          {/* Desktop CTA */}
+          <Link
+            to="/packages"
+            className="hidden md:inline-block rounded-full bg-[#F59A1B] hover:bg-[#DD8610] text-[#072036] font-semibold text-sm px-6 py-3 transition-colors"
+          >
+            Explore Trips
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -105,24 +77,25 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden mtk-menu-in bg-[#0d2820] px-4 pb-4 pt-2 space-y-1 border-t border-[#F3ECDC]/10">
-          {navLinks.map((link, i) => (
+        <div className="md:hidden mtk-menu-in bg-[#072036] px-4 pb-5 pt-2 space-y-1 border-t border-white/10">
+          {[...navLinks, { name: 'Terms & Conditions', path: '/termsandconditions' }].map((link, i) => (
             <div key={link.path} className="mtk-item-in" style={{ animationDelay: `${i * 40}ms` }}>
               <NavLink
                 to={link.path}
+                end={link.path === '/'}
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  `block py-2.5 px-3 text-sm font-medium transition-colors ${
+                  `block py-2.5 px-4 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#16342A] text-[#C9A227] border-l-2 border-[#C9A227]'
-                      : 'text-[#F3ECDC]/70 hover:text-[#F3ECDC] border-l-2 border-transparent'
+                      ? 'bg-[#FAF3E9] text-[#072036]'
+                      : 'text-[#F3ECDC]/75 hover:text-white'
                   }`
                 }
               >
@@ -130,22 +103,13 @@ const Navbar = () => {
               </NavLink>
             </div>
           ))}
-          <div className="flex gap-3 pt-3">
-            <Link
-              to="/packages"
-              onClick={() => setIsOpen(false)}
-              className="flex-1 text-center bg-[#BF5B3D] hover:bg-[#a94f34] text-[#F3ECDC] font-semibold text-sm px-4 py-2 rounded-sm transition-colors"
-            >
-              Explore Trips
-            </Link>
-            <Link
-              to="/gallery"
-              onClick={() => setIsOpen(false)}
-              className="flex-1 text-center border border-[#C9A227]/60 text-[#C9A227] font-semibold text-sm px-4 py-2 rounded-sm transition-colors"
-            >
-              Gallery
-            </Link>
-          </div>
+          <Link
+            to="/packages"
+            onClick={() => setIsOpen(false)}
+            className="block text-center rounded-full bg-[#F59A1B] hover:bg-[#DD8610] text-[#072036] font-semibold text-sm px-4 py-3 mt-3 transition-colors"
+          >
+            Explore Trips
+          </Link>
         </div>
       )}
     </nav>

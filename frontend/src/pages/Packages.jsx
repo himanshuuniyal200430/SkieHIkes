@@ -4,17 +4,17 @@ import { MapPin, Clock, Mountain, Search, SlidersHorizontal, X, Compass, Chevron
 import API from '../api/axios';
 import { useSEO } from '../hooks/useSEO';
 
-// ─── Palette: pine #16342A · parchment #F3ECDC · rust #BF5B3D · gold #C9A227 ──
+// ─── Palette: pine #0A2B4A · parchment #F3ECDC · rust #F59A1B · gold #F59A1B ──
 
 const GlobalStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
 
     @keyframes mtk-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
     .mtk-skeleton {
-      background: linear-gradient(90deg, #16342A12 25%, #16342A22 37%, #16342A12 63%);
+      background: linear-gradient(90deg, #0A2B4A12 25%, #0A2B4A22 37%, #0A2B4A12 63%);
       background-size: 400px 100%;
       animation: mtk-shimmer 1.3s ease infinite;
     }
@@ -32,8 +32,8 @@ const GlobalStyle = () => (
 const difficultyColor = (level) => {
   switch (level) {
     case 'Easy': return '#3F6B4F';
-    case 'Moderate': return '#C9A227';
-    case 'Difficult': return '#BF5B3D';
+    case 'Moderate': return '#F59A1B';
+    case 'Difficult': return '#F59A1B';
     default: return '#7A2E2E';
   }
 };
@@ -61,12 +61,12 @@ const PackageCard = ({ pkg, index }) => (
           className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
         />
       ) : (
-        <div className="w-full h-full bg-[#16342A] flex items-center justify-center">
+        <div className="w-full h-full bg-[#0A2B4A] flex items-center justify-center">
           <Mountain size={44} className="text-[#F3ECDC]/30" />
         </div>
       )}
       {pkg.isFeatured && (
-        <span className="absolute top-3 left-3 bg-[#C9A227] text-[#16342A] text-[11px] font-bold px-3 py-1">
+        <span className="absolute top-3 left-3 bg-[#F59A1B] text-[#0A2B4A] text-[11px] font-bold px-3 py-1">
           Featured
         </span>
       )}
@@ -77,31 +77,31 @@ const PackageCard = ({ pkg, index }) => (
         {pkg.difficulty}
       </span>
     </div>
-    <div className="p-5 mtk-sans border border-t-0 border-[#16342A]/10">
-      <div className="flex items-center gap-1 text-[#16342A]/45 text-xs mb-2">
+    <div className="p-5 mtk-sans border border-t-0 border-[#0A2B4A]/10">
+      <div className="flex items-center gap-1 text-[#0A2B4A]/45 text-xs mb-2">
         <MapPin size={12} />
         <span>{pkg.location?.region || 'India'}</span>
         <span className="mx-1">&middot;</span>
         <span>{pkg.category}</span>
       </div>
-      <h3 className="mtk-serif text-[#16342A] text-xl mb-1 line-clamp-1">{pkg.title}</h3>
-      <p className="text-[#16342A]/55 text-sm mb-4 line-clamp-2 leading-relaxed">{pkg.shortDescription}</p>
-      <div className="flex items-center gap-4 text-xs text-[#16342A]/45 mb-4">
+      <h3 className="mtk-serif text-[#0A2B4A] text-xl mb-1 line-clamp-1">{pkg.title}</h3>
+      <p className="text-[#0A2B4A]/55 text-sm mb-4 line-clamp-2 leading-relaxed">{pkg.shortDescription}</p>
+      <div className="flex items-center gap-4 text-xs text-[#0A2B4A]/45 mb-4">
         <span className="flex items-center gap-1">
           <Clock size={12} />
           {pkg.duration?.days}D / {pkg.duration?.nights}N
         </span>
       </div>
-      <div className="flex items-center justify-between pt-3 border-t border-[#16342A]/10">
+      <div className="flex items-center justify-between pt-3 border-t border-[#0A2B4A]/10">
         <div>
-          <p className="text-xs text-[#16342A]/40">Starting from</p>
-          <p className="mtk-serif text-xl text-[#16342A]">
+          <p className="text-xs text-[#0A2B4A]/40">Starting from</p>
+          <p className="mtk-serif text-xl text-[#0A2B4A]">
             ₹{pkg.price?.amount?.toLocaleString()}
           </p>
         </div>
         <Link
           to={`/packages/${pkg.slug}`}
-          className="bg-[#16342A] hover:bg-[#BF5B3D] text-[#F3ECDC] text-sm font-semibold px-5 py-2 rounded-sm transition-colors"
+          className="bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] text-sm font-semibold px-5 py-2 rounded-sm transition-colors"
         >
           View details
         </Link>
@@ -114,7 +114,7 @@ const PackageCard = ({ pkg, index }) => (
 const SkeletonCard = () => (
   <div className="bg-white">
     <div className="h-52 mtk-skeleton" />
-    <div className="p-5 space-y-3 border border-t-0 border-[#16342A]/10">
+    <div className="p-5 space-y-3 border border-t-0 border-[#0A2B4A]/10">
       <div className="h-3 w-1/3 mtk-skeleton" />
       <div className="h-5 w-3/4 mtk-skeleton" />
       <div className="h-3 w-full mtk-skeleton" />
@@ -131,11 +131,11 @@ const SkeletonCard = () => (
 const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilters }) => (
   <div className="space-y-7">
     <div>
-      <h3 className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-3">Sort by</h3>
+      <h3 className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-3">Sort by</h3>
       <select
         value={filters.sort}
         onChange={(e) => handleFilterChange('sort', e.target.value)}
-        className="w-full text-sm border border-[#16342A]/15 rounded-sm px-3 py-2.5 outline-none focus:border-[#BF5B3D] bg-white text-[#16342A]"
+        className="w-full text-sm border border-[#0A2B4A]/15 rounded-sm px-3 py-2.5 outline-none focus:border-[#F59A1B] bg-white text-[#0A2B4A]"
       >
         {sortOptions.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -144,7 +144,7 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
     </div>
 
     <div>
-      <h3 className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-3">Category</h3>
+      <h3 className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-3">Category</h3>
       <div className="space-y-1.5">
         {categories.map((cat) => (
           <button
@@ -152,8 +152,8 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
             onClick={() => handleFilterChange('category', filters.category === cat ? '' : cat)}
             className={`w-full text-left text-sm px-3 py-2 rounded-sm transition-colors ${
               filters.category === cat
-                ? 'bg-[#16342A] text-[#F3ECDC] font-semibold'
-                : 'text-[#16342A]/60 hover:bg-[#16342A]/[0.05]'
+                ? 'bg-[#0A2B4A] text-[#F3ECDC] font-semibold'
+                : 'text-[#0A2B4A]/60 hover:bg-[#0A2B4A]/[0.05]'
             }`}
           >
             {cat}
@@ -163,7 +163,7 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
     </div>
 
     <div>
-      <h3 className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-3">Difficulty</h3>
+      <h3 className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-3">Difficulty</h3>
       <div className="flex flex-wrap gap-2">
         {difficulties.map((d) => (
           <button
@@ -171,8 +171,8 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
             onClick={() => handleFilterChange('difficulty', filters.difficulty === d ? '' : d)}
             className={`text-xs px-3 py-1.5 rounded-sm border transition-colors ${
               filters.difficulty === d
-                ? 'bg-[#BF5B3D] border-[#BF5B3D] text-[#F3ECDC] font-semibold'
-                : 'border-[#16342A]/15 text-[#16342A]/60 hover:border-[#BF5B3D]'
+                ? 'bg-[#F59A1B] border-[#F59A1B] text-[#072036] font-semibold'
+                : 'border-[#0A2B4A]/15 text-[#0A2B4A]/60 hover:border-[#F59A1B]'
             }`}
           >
             {d}
@@ -182,21 +182,21 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
     </div>
 
     <div>
-      <h3 className="text-xs font-semibold text-[#16342A]/50 uppercase tracking-wide mb-3">Price range (₹)</h3>
+      <h3 className="text-xs font-semibold text-[#0A2B4A]/50 uppercase tracking-wide mb-3">Price range (₹)</h3>
       <div className="grid grid-cols-2 gap-2">
         <input
           type="number"
           placeholder="Min"
           value={filters.minPrice}
           onChange={(e) => handleFilterChange('minPrice', e.target.value)}
-          className="w-full text-sm border border-[#16342A]/15 rounded-sm px-3 py-2 outline-none focus:border-[#BF5B3D] text-[#16342A] placeholder:text-[#16342A]/35"
+          className="w-full text-sm border border-[#0A2B4A]/15 rounded-sm px-3 py-2 outline-none focus:border-[#F59A1B] text-[#0A2B4A] placeholder:text-[#0A2B4A]/35"
         />
         <input
           type="number"
           placeholder="Max"
           value={filters.maxPrice}
           onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
-          className="w-full text-sm border border-[#16342A]/15 rounded-sm px-3 py-2 outline-none focus:border-[#BF5B3D] text-[#16342A] placeholder:text-[#16342A]/35"
+          className="w-full text-sm border border-[#0A2B4A]/15 rounded-sm px-3 py-2 outline-none focus:border-[#F59A1B] text-[#0A2B4A] placeholder:text-[#0A2B4A]/35"
         />
       </div>
     </div>
@@ -204,7 +204,7 @@ const FilterPanel = ({ filters, handleFilterChange, hasActiveFilters, clearFilte
     {hasActiveFilters && (
       <button
         onClick={clearFilters}
-        className="flex items-center gap-1 text-xs text-[#BF5B3D] hover:underline"
+        className="flex items-center gap-1 text-xs text-[#F59A1B] hover:underline"
       >
         <X size={12} /> Clear all filters
       </button>
@@ -307,9 +307,9 @@ const Packages = () => {
       <GlobalStyle />
 
       {/* Slim header — the sidebar carries the visual weight now, not a big banner */}
-      <div className="bg-[#16342A] py-8 border-b-4 border-[#C9A227]">
+      <div className="bg-[#0A2B4A] py-8 border-b-4 border-[#F59A1B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-[#C9A227] text-sm mb-2">
+          <div className="flex items-center gap-2 text-[#F59A1B] text-sm mb-2">
             <Compass size={14} /> Explore &amp; discover
           </div>
           <h1 className="mtk-serif text-3xl sm:text-4xl text-[#F3ECDC]">Our trek packages</h1>
@@ -321,21 +321,21 @@ const Packages = () => {
         {/* Search + mobile filter trigger */}
         <div className="flex gap-3 mb-8">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#16342A]/40" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0A2B4A]/40" />
             <input
               type="text"
               placeholder="Search packages..."
               value={filters.search}
               onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
-              className="w-full pl-9 pr-4 py-2.5 text-sm border border-[#16342A]/15 rounded-sm outline-none focus:border-[#BF5B3D] bg-white text-[#16342A] placeholder:text-[#16342A]/35"
+              className="w-full pl-9 pr-4 py-2.5 text-sm border border-[#0A2B4A]/15 rounded-sm outline-none focus:border-[#F59A1B] bg-white text-[#0A2B4A] placeholder:text-[#0A2B4A]/35"
             />
           </div>
           <button
             onClick={() => setMobileFiltersOpen(true)}
             className={`lg:hidden flex items-center justify-center gap-2 text-sm font-medium px-4 py-2.5 rounded-sm border transition-colors ${
               hasActiveFilters
-                ? 'bg-[#16342A] text-[#F3ECDC] border-[#16342A]'
-                : 'border-[#16342A]/15 text-[#16342A]/70 bg-white'
+                ? 'bg-[#0A2B4A] text-[#F3ECDC] border-[#0A2B4A]'
+                : 'border-[#0A2B4A]/15 text-[#0A2B4A]/70 bg-white'
             }`}
           >
             <SlidersHorizontal size={15} />
@@ -347,7 +347,7 @@ const Packages = () => {
 
           {/* Sidebar — desktop only */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 bg-white border border-[#16342A]/10 p-5">
+            <div className="sticky top-24 bg-white border border-[#0A2B4A]/10 p-5">
               <FilterPanel {...filterProps} />
             </div>
           </aside>
@@ -355,7 +355,7 @@ const Packages = () => {
           {/* Results */}
           <div>
             <div className="flex items-center justify-between mb-5">
-              <p className="text-sm text-[#16342A]/50">
+              <p className="text-sm text-[#0A2B4A]/50">
                 {loading ? 'Loading…' : `${pagination.total} packages found`}
               </p>
             </div>
@@ -366,12 +366,12 @@ const Packages = () => {
               </div>
             ) : filteredPackages.length === 0 ? (
               <div className="text-center py-20">
-                <Mountain size={52} className="mx-auto mb-4 text-[#16342A]/20" />
-                <h3 className="mtk-serif text-lg text-[#16342A]/70 mb-2">No packages found</h3>
-                <p className="text-[#16342A]/45 text-sm mb-5">Try adjusting your search or filters.</p>
+                <Mountain size={52} className="mx-auto mb-4 text-[#0A2B4A]/20" />
+                <h3 className="mtk-serif text-lg text-[#0A2B4A]/70 mb-2">No packages found</h3>
+                <p className="text-[#0A2B4A]/45 text-sm mb-5">Try adjusting your search or filters.</p>
                 <button
                   onClick={clearFilters}
-                  className="bg-[#16342A] text-[#F3ECDC] text-sm font-semibold px-6 py-2.5 rounded-sm hover:bg-[#BF5B3D] transition-colors"
+                  className="bg-[#0A2B4A] text-[#F3ECDC] text-sm font-semibold px-6 py-2.5 rounded-sm hover:bg-[#F59A1B] transition-colors"
                 >
                   Clear filters
                 </button>
@@ -390,7 +390,7 @@ const Packages = () => {
                     <button
                       onClick={loadMore}
                       disabled={loadingMore}
-                      className="inline-flex items-center gap-2 border border-[#16342A]/20 hover:border-[#BF5B3D] hover:text-[#BF5B3D] text-[#16342A] font-semibold px-7 py-3 rounded-sm transition-colors disabled:opacity-50"
+                      className="inline-flex items-center gap-2 border border-[#0A2B4A]/20 hover:border-[#F59A1B] hover:text-[#F59A1B] text-[#0A2B4A] font-semibold px-7 py-3 rounded-sm transition-colors disabled:opacity-50"
                     >
                       {loadingMore ? 'Loading…' : 'Load more packages'}
                       {!loadingMore && <ChevronDown size={16} />}
@@ -415,9 +415,9 @@ const Packages = () => {
             mobileFiltersOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[#16342A]/10 bg-white">
-            <h2 className="mtk-serif text-lg text-[#16342A]">Filters</h2>
-            <button onClick={() => setMobileFiltersOpen(false)} className="text-[#16342A]/50 hover:text-[#16342A]" aria-label="Close filters">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[#0A2B4A]/10 bg-white">
+            <h2 className="mtk-serif text-lg text-[#0A2B4A]">Filters</h2>
+            <button onClick={() => setMobileFiltersOpen(false)} className="text-[#0A2B4A]/50 hover:text-[#0A2B4A]" aria-label="Close filters">
               <X size={20} />
             </button>
           </div>
@@ -427,7 +427,7 @@ const Packages = () => {
           <div className="p-5 pt-0">
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="w-full bg-[#16342A] text-[#F3ECDC] font-semibold py-3 rounded-sm hover:bg-[#BF5B3D] transition-colors text-sm"
+              className="w-full bg-[#0A2B4A] text-[#F3ECDC] font-semibold py-3 rounded-sm hover:bg-[#F59A1B] transition-colors text-sm"
             >
               Show results
             </button>

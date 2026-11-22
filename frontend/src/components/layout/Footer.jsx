@@ -5,9 +5,9 @@ import { FaFacebookF, FaInstagram, FaTwitter, FaWhatsapp } from 'react-icons/fa'
 
 const FooterStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
   `}</style>
 );
 
@@ -46,7 +46,7 @@ const trekTypes = [
 
 const Footer = () => {
   return (
-    <footer className="bg-[#16342A] text-[#F3ECDC]/70 mtk-sans">
+    <footer className="bg-[#0A2B4A] text-[#F3ECDC]/70 mtk-sans">
       <FooterStyle />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 gap-10">
@@ -69,14 +69,14 @@ const Footer = () => {
             {/* Trek Types */}
             {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-9">
               {trekTypes.map((type) => (
-                <div key={type.title} className="border-t-2 border-[#C9A227]/50 pt-4">
-                  <p className="flex items-center gap-2 text-[#C9A227] text-xs font-semibold mb-3">
+                <div key={type.title} className="border-t-2 border-[#F59A1B]/50 pt-4">
+                  <p className="flex items-center gap-2 text-[#F59A1B] text-xs font-semibold mb-3">
                     {type.icon} {type.title}
                   </p>
                   <ul className="space-y-1.5">
                     {type.points.map((point) => (
                       <li key={point} className="text-[#F3ECDC]/50 text-xs flex items-start gap-2">
-                        <span className="w-1 h-1 bg-[#C9A227]/70 rounded-full inline-block shrink-0 mt-1.5" />
+                        <span className="w-1 h-1 bg-[#F59A1B]/70 rounded-full inline-block shrink-0 mt-1.5" />
                         {point}
                       </li>
                     ))}
@@ -87,25 +87,18 @@ const Footer = () => {
 
             {/* Social Links */}
             <div className="flex items-center gap-3">
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#C9A227] hover:text-[#C9A227] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
-              >
-                <FaFacebookF size={13} />
-              </a>
+              
               <a
 href="https://www.instagram.com/trekskies"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#C9A227] hover:text-[#C9A227] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
+                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#F59A1B] hover:text-[#F59A1B] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
               >
                 <FaInstagram size={13} />
               </a>
               <a
                 href="#"
-                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#C9A227] hover:text-[#C9A227] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
+                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#F59A1B] hover:text-[#F59A1B] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
               >
                 <FaTwitter size={13} />
               </a>
@@ -113,7 +106,7 @@ href="https://www.instagram.com/trekskies"
                 href="https://wa.me/+919411548183"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#C9A227] hover:text-[#C9A227] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
+                className="w-9 h-9 border border-[#F3ECDC]/15 hover:border-[#F59A1B] hover:text-[#F59A1B] text-[#F3ECDC]/50 rounded-full flex items-center justify-center transition-colors"
               >
                 <FaWhatsapp size={13} />
               </a>
@@ -139,7 +132,7 @@ href="https://www.instagram.com/trekskies"
                   <li key={link.path}>
                     <Link
                       to={link.path}
-                      className="text-sm text-[#F3ECDC]/55 hover:text-[#C9A227] transition-colors"
+                      className="text-sm text-[#F3ECDC]/55 hover:text-[#F59A1B] transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -164,7 +157,7 @@ href="https://www.instagram.com/trekskies"
                   <li key={trek}>
                     <Link
                       to="/packages"
-                      className="text-sm text-[#F3ECDC]/55 hover:text-[#C9A227] transition-colors"
+                      className="text-sm text-[#F3ECDC]/55 hover:text-[#F59A1B] transition-colors"
                     >
                       {trek}
                     </Link>
@@ -180,25 +173,25 @@ href="https://www.instagram.com/trekskies"
               </h3>
               <ul className="space-y-3.5">
                 <li className="flex items-start gap-2.5">
-                  <MapPin size={14} className="text-[#C9A227] mt-1 shrink-0" />
+                  <MapPin size={14} className="text-[#F59A1B] mt-1 shrink-0" />
                   <span className="text-sm text-[#F3ECDC]/55">
                     Uttarakhand, India
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Phone size={14} className="text-[#C9A227] shrink-0" />
+                  <Phone size={14} className="text-[#F59A1B] shrink-0" />
                   <a
                     href="tel:+919411548183"
-                    className="text-sm text-[#F3ECDC]/55 hover:text-[#C9A227] transition-colors"
+                    className="text-sm text-[#F3ECDC]/55 hover:text-[#F59A1B] transition-colors"
                   >
                     +91-9411548183
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail size={14} className="text-[#C9A227] shrink-0" />
+                  <Mail size={14} className="text-[#F59A1B] shrink-0" />
                   <a
                     href="mailto:trekskiesofficial@gmail.com"
-                    className="text-sm text-[#F3ECDC]/55 hover:text-[#C9A227] transition-colors break-all"
+                    className="text-sm text-[#F3ECDC]/55 hover:text-[#F59A1B] transition-colors break-all"
                   >
                     trekskiesofficial@gmail.com
                   </a>

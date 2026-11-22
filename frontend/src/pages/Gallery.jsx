@@ -4,17 +4,17 @@ import { X, Mountain, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
 import API from '../api/axios';
 import { useSEO } from '../hooks/useSEO';
 
-// ─── Palette: pine #16342A · parchment #F3ECDC · rust #BF5B3D · gold #C9A227 ──
+// ─── Palette: pine #0A2B4A · parchment #F3ECDC · rust #F59A1B · gold #F59A1B ──
 
 const GlobalStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
 
     @keyframes mtk-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
     .mtk-skeleton {
-      background: linear-gradient(90deg, #16342A12 25%, #16342A22 37%, #16342A12 63%);
+      background: linear-gradient(90deg, #0A2B4A12 25%, #0A2B4A22 37%, #0A2B4A12 63%);
       background-size: 400px 100%;
       animation: mtk-shimmer 1.3s ease infinite;
     }
@@ -103,9 +103,9 @@ const Gallery = () => {
       <GlobalStyle />
 
       {/* Header */}
-      <div className="bg-[#16342A] py-16">
+      <div className="bg-[#0A2B4A] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex items-center justify-center gap-2 text-[#C9A227] text-sm mb-3">
+          <div className="flex items-center justify-center gap-2 text-[#F59A1B] text-sm mb-3">
             <Compass size={15} /> Memories &amp; moments
           </div>
           <h1 className="mtk-serif text-4xl sm:text-5xl text-[#F3ECDC] mb-3">Our gallery</h1>
@@ -121,7 +121,7 @@ const Gallery = () => {
           {/* Sidebar categories — replaces the top pill row on desktop */}
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="text-xs font-semibold text-[#16342A]/45 uppercase tracking-wide mb-3">Filter by</p>
+              <p className="text-xs font-semibold text-[#0A2B4A]/45 uppercase tracking-wide mb-3">Filter by</p>
               <nav className="space-y-1">
                 {categories.map((cat) => (
                   <button
@@ -129,8 +129,8 @@ const Gallery = () => {
                     onClick={() => handleCategoryChange(cat)}
                     className={`relative w-full text-left text-sm px-3 py-2 rounded-sm transition-colors ${
                       activeCategory === cat
-                        ? 'bg-[#16342A] text-[#F3ECDC] font-medium'
-                        : 'text-[#16342A]/55 hover:bg-[#16342A]/[0.05]'
+                        ? 'bg-[#0A2B4A] text-[#F3ECDC] font-medium'
+                        : 'text-[#0A2B4A]/55 hover:bg-[#0A2B4A]/[0.05]'
                     }`}
                   >
                     {cat}
@@ -148,7 +148,7 @@ const Gallery = () => {
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
                   className={`relative shrink-0 px-4 py-1.5 text-sm font-medium rounded-sm transition-colors ${
-                    activeCategory === cat ? 'bg-[#16342A] text-[#F3ECDC]' : 'bg-white border border-[#16342A]/15 text-[#16342A]/60'
+                    activeCategory === cat ? 'bg-[#0A2B4A] text-[#F3ECDC]' : 'bg-white border border-[#0A2B4A]/15 text-[#0A2B4A]/60'
                   }`}
                 >
                   {cat}
@@ -171,9 +171,9 @@ const Gallery = () => {
               </div>
             ) : images.length === 0 ? (
               <div className="text-center py-20">
-                <Mountain size={52} className="mx-auto mb-4 text-[#16342A]/20" />
-                <h3 className="mtk-serif text-lg text-[#16342A]/70 mb-2">No images yet</h3>
-                <p className="text-[#16342A]/45 text-sm">Check back soon for stunning photos.</p>
+                <Mountain size={52} className="mx-auto mb-4 text-[#0A2B4A]/20" />
+                <h3 className="mtk-serif text-lg text-[#0A2B4A]/70 mb-2">No images yet</h3>
+                <p className="text-[#0A2B4A]/45 text-sm">Check back soon for stunning photos.</p>
               </div>
             ) : (
               <AnimatePresence mode="wait">
@@ -205,14 +205,14 @@ const Gallery = () => {
                           className="w-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       )}
-                      <div className="absolute inset-0 bg-[#16342A]/0 group-hover:bg-[#16342A]/50 transition-colors duration-300 flex items-end p-3">
+                      <div className="absolute inset-0 bg-[#0A2B4A]/0 group-hover:bg-[#0A2B4A]/50 transition-colors duration-300 flex items-end p-3">
                         {img.title && (
                           <p className="text-[#F3ECDC] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             {img.title}
                           </p>
                         )}
                       </div>
-                      <span className="absolute top-2 right-2 bg-[#16342A]/70 text-[#F3ECDC] text-[11px] px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute top-2 right-2 bg-[#0A2B4A]/70 text-[#F3ECDC] text-[11px] px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         {img.category}
                       </span>
                     </motion.div>
@@ -236,7 +236,7 @@ const Gallery = () => {
             onClick={closeLightbox}
           >
             <button
-              className="absolute top-4 right-4 text-[#F3ECDC]/80 hover:text-[#C9A227] transition-colors z-10"
+              className="absolute top-4 right-4 text-[#F3ECDC]/80 hover:text-[#F59A1B] transition-colors z-10"
               onClick={closeLightbox}
               aria-label="Close"
             >
@@ -247,14 +247,14 @@ const Gallery = () => {
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); showPrev(); }}
-                  className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full border border-[#F3ECDC]/25 text-[#F3ECDC] hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
+                  className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full border border-[#F3ECDC]/25 text-[#F3ECDC] hover:border-[#F59A1B] hover:text-[#F59A1B] transition-colors"
                   aria-label="Previous image"
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); showNext(); }}
-                  className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full border border-[#F3ECDC]/25 text-[#F3ECDC] hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
+                  className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full border border-[#F3ECDC]/25 text-[#F3ECDC] hover:border-[#F59A1B] hover:text-[#F59A1B] transition-colors"
                   aria-label="Next image"
                 >
                   <ChevronRight size={20} />
@@ -305,7 +305,7 @@ const Gallery = () => {
                     key={img._id}
                     onClick={() => setLightboxIndex(i)}
                     className={`shrink-0 w-14 h-14 overflow-hidden border-2 transition-colors ${
-                      i === lightboxIndex ? 'border-[#C9A227]' : 'border-transparent opacity-50 hover:opacity-80'
+                      i === lightboxIndex ? 'border-[#F59A1B]' : 'border-transparent opacity-50 hover:opacity-80'
                     }`}
                   >
                     {img.mediaType === 'video' ? (

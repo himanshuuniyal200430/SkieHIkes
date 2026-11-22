@@ -17,9 +17,9 @@ import { useAuth } from '../../context/AuthContext';
 
 const GlobalStyle = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
     .mtk-serif { font-family: 'Fraunces', Georgia, serif; }
-    .mtk-sans  { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mtk-sans  { font-family: 'DM Sans', system-ui, sans-serif; }
 
     .mtk-navlink { position: relative; }
     .mtk-navlink::before {
@@ -29,7 +29,7 @@ const GlobalStyle = () => (
       top: 0;
       bottom: 0;
       width: 3px;
-      background: #C9A227;
+      background: #F59A1B;
       transform: scaleY(0);
       transition: transform 0.2s ease;
     }
@@ -61,8 +61,8 @@ const AdminLayout = () => {
     <>
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-5 h-16 border-b border-[#F3ECDC]/10">
-        <div className="w-8 h-8 rounded-full border border-[#C9A227] flex items-center justify-center flex-shrink-0">
-          <Compass size={15} className="text-[#C9A227]" />
+        <div className="w-8 h-8 rounded-full border border-[#F59A1B] flex items-center justify-center flex-shrink-0">
+          <Compass size={15} className="text-[#F59A1B]" />
         </div>
         <span className="mtk-serif text-[#F3ECDC] text-sm">Trek Skies Admin</span>
       </div>
@@ -99,7 +99,7 @@ const AdminLayout = () => {
         )}
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-[#F3ECDC]/55 hover:bg-[#BF5B3D]/10 hover:text-[#BF5B3D] transition-colors"
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-[#F3ECDC]/55 hover:bg-[#F59A1B]/10 hover:text-[#F59A1B] transition-colors"
         >
           <LogOut size={17} />
           Logout
@@ -113,7 +113,7 @@ const AdminLayout = () => {
       <GlobalStyle />
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 bg-[#16342A] flex-shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:flex flex-col w-64 bg-[#0A2B4A] flex-shrink-0 sticky top-0 h-screen">
         <SidebarContent />
       </aside>
 
@@ -128,7 +128,7 @@ const AdminLayout = () => {
           onClick={() => setMobileOpen(false)}
         />
         <aside
-          className={`relative flex flex-col w-64 bg-[#16342A] h-full transition-transform duration-300 ease-out ${
+          className={`relative flex flex-col w-64 bg-[#0A2B4A] h-full transition-transform duration-300 ease-out ${
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -146,15 +146,15 @@ const AdminLayout = () => {
       {/* Main content */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar (mobile only — desktop sidebar covers this) */}
-        <header className="lg:hidden flex items-center justify-between h-16 px-4 bg-white border-b border-[#16342A]/10 sticky top-0 z-30 mtk-sans">
+        <header className="lg:hidden flex items-center justify-between h-16 px-4 bg-white border-b border-[#0A2B4A]/10 sticky top-0 z-30 mtk-sans">
           <button
             onClick={() => setMobileOpen(true)}
-            className="text-[#16342A]/60 hover:text-[#16342A]"
+            className="text-[#0A2B4A]/60 hover:text-[#0A2B4A]"
             aria-label="Open menu"
           >
             <Menu size={22} />
           </button>
-          <span className="mtk-serif text-[#16342A] text-sm">Matrika Admin</span>
+          <span className="mtk-serif text-[#0A2B4A] text-sm">Matrika Admin</span>
           <div className="w-[22px]" />
         </header>
 
