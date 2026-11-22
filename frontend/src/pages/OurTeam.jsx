@@ -1,8 +1,4 @@
-// import Ankit from "../assets/Ankit.png";
-// import Archana from "../assets/Archana.png";
-// import Harshmani from "../assets/Harsh.png";
-// import Ayush from "../assets/Ayush.png";
-// import Arjun from "../assets/Arjun.png";
+
 import { Compass } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 
@@ -20,43 +16,24 @@ const GlobalStyle = () => (
   `}</style>
 );
 
-// const team = [
-//   {
-//     name: 'Archana Uniyal',
-//     role: 'Founder',
-//     initials: 'AU',
-//     photo: Archana,
-//     badge: 'Leadership',
-//   },
-//   {
-//     name: 'Harshmani Uniyal',
-//     role: 'CEO',
-//     initials: 'HU',
-//     photo: Harshmani,
-//     badge: 'Leadership',
-//   },
-//   {
-//     name: 'Ankit Sajwan',
-//     role: 'Company Manager',
-//     initials: 'AS',
-//     photo: Ankit,
-//     badge: 'Operations',
-//   },
-//   {
-//     name: 'Arjun Uniyal',
-//     role: 'Accounts Manager',
-//     initials: 'AU',
-//     photo: Arjun,
-//     badge: 'Finance',
-//   },
-//   {
-//     name: 'Ayush Sindhwal',
-//     role: 'Marketing Manager',
-//     initials: 'AY',
-//     photo: Ayush,
-//     badge: 'Growth',
-//   },
-// ];
+const team = [
+  {
+    id: 1,
+    name: 'Bablu Chauhan',
+    role: 'Founder',
+    initials: 'BC',
+    // photo: '/team/bablu.jpg',   // add later: put image in frontend/public/team/
+    badge: 'Leadership',
+  },
+  {
+    id: 2,
+    name: 'Nishant Rawat',
+    role: 'Operations Manager',
+    initials: 'NR',
+    // photo: '/team/nishant.jpg',
+    badge: 'Operations',
+  },
+];
 
 const OurTeam = () => {
   useSEO({
