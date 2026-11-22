@@ -99,7 +99,7 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60 mt-2"
+              className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60 mt-2"
             >
               {loading ? 'Signing in…' : 'Sign in'}
             </button>

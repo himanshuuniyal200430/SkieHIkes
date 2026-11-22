@@ -101,7 +101,7 @@ const PackageCard = ({ pkg, index }) => (
         </div>
         <Link
           to={`/packages/${pkg.slug}`}
-          className="bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] text-sm font-semibold px-5 py-2 rounded-sm transition-colors"
+          className="bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] text-sm font-semibold px-5 py-2 rounded-sm transition-colors"
         >
           View details
         </Link>

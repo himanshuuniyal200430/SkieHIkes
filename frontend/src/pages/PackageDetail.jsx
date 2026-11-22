@@ -285,7 +285,7 @@ const BookingForm = ({ pkg }) => {
                   }
                   setStep(2);
                 }}
-                className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold py-3 rounded-sm transition-colors text-sm"
+                className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] font-semibold py-3 rounded-sm transition-colors text-sm"
               >
                 Next: Traveler details
               </button>
@@ -355,7 +355,7 @@ const BookingForm = ({ pkg }) => {
                     handleSubmit();
                   }}
                   disabled={loading}
-                  className="flex-1 bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60"
+                  className="flex-1 bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] font-semibold py-3 rounded-sm transition-colors text-sm disabled:opacity-60"
                 >
                   {loading ? 'Submitting…' : 'Submit booking'}
                 </button>
@@ -428,7 +428,7 @@ const BookingSidebar = ({ pkg, onOpenBooking }) => (
 
         <button
           onClick={onOpenBooking}
-          className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold py-3.5 rounded-sm transition-colors text-sm"
+          className="w-full bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] font-semibold py-3.5 rounded-sm transition-colors text-sm"
         >
           Book this trek
         </button>
@@ -558,7 +558,7 @@ const PackageDetail = () => {
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="bg-[#0A2B4A] hover:bg-[#F59A1B] text-[#072036] font-semibold text-sm px-6 py-2.5 rounded-sm transition-colors"
+            className="bg-[#0A2B4A] hover:bg-[#F59A1B] hover:text-[#072036] text-[#F3ECDC] font-semibold text-sm px-6 py-2.5 rounded-sm transition-colors"
           >
             Retry
           </button>
