@@ -55,18 +55,18 @@ const OurTeam = () => {
           <h1 className="mtk-serif text-3xl sm:text-4xl text-[#F3ECDC] mb-2">
             Meet the team
           </h1>
-          <p className="text-[#F3ECDC]/55 text-sm">Five passionate people. One mission.</p>
+          <p className="text-[#F3ECDC]/55 text-sm"></p>
         </div>
       </section>
 
       {/* Team Grid */}
       <section className="py-16 bg-[#FBF7EC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+          <div className="flex flex-wrap justify-center gap-5">
             {team.map((member, i) => (
               <div
                 key={member.id}
-                className="mtk-fade-up bg-white border border-[#0A2B4A]/10 hover:border-[#F59A1B] p-6 text-center transition-all duration-300 hover:-translate-y-1 group"
+                className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 hover:border-[#F59A1B] p-6 text-center transition-all duration-300 hover:-translate-y-1 group"
                 style={{ animationDelay: `${i * 70}ms` }}
               >
                 <div className="relative mx-auto mb-4" style={{ width: '72px', height: '72px' }}>

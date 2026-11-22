@@ -140,7 +140,7 @@ const FAQ = () => {
               return (
                 <div
                   key={faq._id}
-                  className="mtk-fade-up bg-white border border-[#0A2B4A]/10 overflow-hidden"
+                  className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 overflow-hidden"
                   style={{ animationDelay: `${i * 40}ms` }}
                 >
                   <button
