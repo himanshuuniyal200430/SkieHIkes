@@ -22,7 +22,7 @@ const team = [
     name: 'Bablu Chauhan',
     role: 'Founder',
     initials: 'BC',
-    // photo: '/team/bablu.jpg',   // add later: put image in frontend/public/team/
+    photo: '/team/bablu.png',   // add later: put image in frontend/public/team/
     badge: 'Leadership',
   },
   {
