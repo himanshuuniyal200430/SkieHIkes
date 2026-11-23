@@ -8,9 +8,13 @@ export const seedAdmin = async () => {
     const existing = await Admin.findOne();
     if (existing) return;
 
-    const username = process.env.ADMIN_USERNAME || 'admin';
-    const password = process.env.ADMIN_PASSWORD || 'TrekAdmin@2024';
+       const username = process.env.ADMIN_USERNAME;
+    const password = process.env.ADMIN_PASSWORD;
 
+    if (!username || !password) {
+      console.error('ADMIN_USERNAME and ADMIN_PASSWORD env variables are required to create the first admin. Skipping seed.');
+      return;
+    }
     const hashed = await bcrypt.hash(password, 10);
 
     await Admin.create({ username, password: hashed, role: 'superadmin' });
