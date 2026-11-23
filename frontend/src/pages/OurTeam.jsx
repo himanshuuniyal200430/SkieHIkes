@@ -69,7 +69,7 @@ const OurTeam = () => {
                 className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 hover:border-[#F59A1B] p-6 text-center transition-all duration-300 hover:-translate-y-1 group"
                 style={{ animationDelay: `${i * 70}ms` }}
               >
-               <div className="relative mx-auto mb-4" style={{ width: '260px', height: '260px' }}>
+               <div className="relative mx-auto mb-4" style={{ width: '220px', height: '220px' }}>
                     <div
                     className="mtk-ring absolute rounded-full border-2 border-dashed border-[#0A2B4A]/15 group-hover:border-[#F59A1B] transition-colors duration-300"
                     style={{
