@@ -22,7 +22,7 @@ const team = [
     name: 'Bablu Chauhan',
     role: 'Founder',
     initials: 'BC',
-    photo: '/team/bablu.png',   // add later: put image in frontend/public/team/
+    photo: '/team/bablu.png',
     badge: 'Leadership',
   },
   {
@@ -55,7 +55,6 @@ const OurTeam = () => {
           <h1 className="mtk-serif text-3xl sm:text-4xl text-[#F3ECDC] mb-2">
             Meet the team
           </h1>
-          <p className="text-[#F3ECDC]/55 text-sm"></p>
         </div>
       </section>
 
@@ -66,11 +65,11 @@ const OurTeam = () => {
             {team.map((member, i) => (
               <div
                 key={member.id}
-                className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 hover:border-[#F59A1B] p-6 text-center transition-all duration-300 hover:-translate-y-1 group"
+                className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 hover:border-[#F59A1B] p-4 sm:p-6 text-center transition-all duration-300 hover:-translate-y-1 group"
                 style={{ animationDelay: `${i * 70}ms` }}
               >
-               <div className="relative mx-auto mb-4" style={{ width: '220px', height: '220px' }}>
-                    <div
+                <div className="relative mx-auto mb-4 w-full max-w-[220px]">
+                  <div
                     className="mtk-ring absolute rounded-full border-2 border-dashed border-[#0A2B4A]/15 group-hover:border-[#F59A1B] transition-colors duration-300"
                     style={{
                       inset: '-6px',
@@ -82,10 +81,11 @@ const OurTeam = () => {
                     <img
                       src={member.photo}
                       alt={member.name}
-                      className="w-full h-full rounded-full object-cover object-center relative"
+                      loading="lazy"
+                      className="w-full aspect-square rounded-full object-cover object-[center_25%] relative"
                     />
                   ) : (
-                    <div className="w-full h-full rounded-full flex items-center justify-center text-sm font-bold bg-[#0A2B4A] text-[#F59A1B] relative">
+                    <div className="w-full aspect-square rounded-full flex items-center justify-center text-2xl font-bold bg-[#0A2B4A] text-[#F59A1B] relative">
                       {member.initials}
                     </div>
                   )}
