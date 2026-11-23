@@ -30,7 +30,7 @@ const team = [
     name: 'Nishant Rawat',
     role: 'Operations Manager',
     initials: 'NR',
-    // photo: '/team/nishant.jpg',
+    photo: '/team/nishant.png',
     badge: 'Operations',
   },
 ];
