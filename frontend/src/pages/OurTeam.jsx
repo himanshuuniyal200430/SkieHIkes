@@ -1,6 +1,7 @@
 
 import { Compass } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import Nishant from "../assets/nishant.png";
 
 const GlobalStyle = () => (
   <style>{`
