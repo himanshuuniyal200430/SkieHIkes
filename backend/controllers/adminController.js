@@ -107,6 +107,11 @@ export const changePassword = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.clearCookie('adminToken');
+    const isProduction = process.env.NODE_ENV === 'production';  
+  res.clearCookie('adminToken', {  
+    httpOnly: true,    
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax', 
+  });
   res.json({ success: true, message: 'Logged out' });
 };
