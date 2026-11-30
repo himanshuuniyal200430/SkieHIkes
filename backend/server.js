@@ -21,6 +21,12 @@ import rateLimit from 'express-rate-limit';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Fail fast if the secret used to sign admin logins is missing
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set. Exiting.');
+  process.exit(1);
+}
+
 const app = express();
 // Render runs behind a proxy, needed so rate limiting sees real client IPs
 app.set('trust proxy', 1);
@@ -45,8 +51,6 @@ const formLimiter = makeLimiter(60, 10, 'Too many submissions, please try again 
 
 // Middleware
 const allowedOrigins = [
-  // 'https://matrikatoursandtravels.onrender.com',
-  // 'https://matrikatoursandtravels.com',
   process.env.FRONTEND_URL,
   'http://localhost:5173',
   'http://localhost:5174',
@@ -59,7 +63,8 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error(`CORS blocked: ${origin}`));
+      // Not allowed: send no CORS headers (browser blocks it) without flooding logs with errors
+      callback(null, false);
     }
   },
   credentials: true,
@@ -70,10 +75,13 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded images statically
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Rate limiting
 app.use('/api', apiLimiter);
 app.post('/api/admin/login', loginLimiter);
 app.post('/api/bookings', formLimiter);
 app.post('/api/contact', formLimiter);
+
 // Routes
 app.use('/api/packages', packageRoutes);
 app.use('/api/bookings', bookingRoutes);
