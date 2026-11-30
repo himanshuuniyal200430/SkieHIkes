@@ -6,7 +6,7 @@ const makeStorage = (folder) =>
   new CloudinaryStorage({
     cloudinary,
     params: {
-      folder: `matrika-treks/${folder}`,
+      folder: `trek-skies/${folder}`,
       allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
       transformation: [{ width: 1600, height: 1600, crop: 'limit' }],
     },
@@ -18,7 +18,7 @@ const maxVideoSize = Number(process.env.MAX_VIDEO_SIZE) || 50 * 1024 * 1024;
 const galleryStorage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: 'matrika-treks/gallery',
+    folder: 'trek-skies/gallery',
     resource_type: 'auto',
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'mp4', 'mov', 'webm', 'avi', 'mkv'],
   },
