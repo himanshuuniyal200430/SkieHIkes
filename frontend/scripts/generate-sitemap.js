@@ -1,6 +1,7 @@
-// Generates public/sitemap.xml before every build.
-// Static routes are hardcoded below; dynamic /packages/:slug routes
-// are pulled live from the backend API.
+// Generates public/sitemap.xml automatically before every build (npm run build).
+// - Fixed pages are listed in STATIC_ROUTES below.
+// - Package pages (/packages/:slug) are fetched live from the backend API.
+// To add a new fixed page (e.g. a blog), add one line to STATIC_ROUTES.
 
 import fs from "fs";
 import path from "path";
@@ -8,53 +9,76 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const SITE_URL = "skiehikes.com";
-const API_URL =
-  process.env.VITE_API_URL || "https://trekking-backend-3za9.onrender.com/api";
+const SITE_URL = (process.env.SITE_URL || "https://trekskies.com").replace(/\/+$/, "");
+const API_URL = (
+  process.env.VITE_API_URL || "https://skiehikes-backend.onrender.com/api"
+).replace(/\/+$/, "");
 
-const staticRoutes = [
+const STATIC_ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/packages", changefreq: "weekly", priority: "0.9" },
   { path: "/gallery", changefreq: "monthly", priority: "0.6" },
+  { path: "/our-team", changefreq: "monthly", priority: "0.5" },
   { path: "/faq", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.6" },
   { path: "/termsandconditions", changefreq: "yearly", priority: "0.3" },
 ];
 
-async function getPackageSlugs() {
-  try {
-    // The API paginates (default limit=12), so request a high limit to make
-    // sure every active package is included, not just the first page.
-    const res = await fetch(`${API_URL}/packages?limit=1000`);
-    if (!res.ok) throw new Error(`API responded with ${res.status}`);
-    const json = await res.json();
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    // Real response shape: { success: true, data: [...], pagination: {...} }
-    const list = Array.isArray(json) ? json : json.data || [];
-
-    if (json.pagination && json.pagination.total > list.length) {
-      console.warn(
-        `⚠️  API reports ${json.pagination.total} total packages but only ${list.length} were returned — increase the limit in generate-sitemap.js`
-      );
+// The backend may be asleep (free hosting), so allow a long wait and retry.
+async function fetchWithRetry(url, attempts = 3, timeoutMs = 60000) {
+  let lastError;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`API responded with ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastError = err;
+      console.warn(`Attempt ${i}/${attempts} failed: ${err.message}`);
+      if (i < attempts) await sleep(5000);
     }
+  }
+  throw lastError;
+}
 
-    return list.map((pkg) => pkg.slug).filter(Boolean);
+async function getPackages() {
+  try {
+    const json = await fetchWithRetry(`${API_URL}/packages?limit=1000`);
+    const list = Array.isArray(json) ? json : json.data || [];
+    return list.filter((pkg) => pkg && pkg.slug);
   } catch (err) {
     console.warn(
-      "⚠️  Could not fetch packages for sitemap, continuing with static routes only:",
+      "⚠️  Could not fetch packages, sitemap will contain fixed pages only:",
       err.message
     );
     return [];
   }
 }
 
+const escapeXml = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
+const toDate = (value) => {
+  const d = value ? new Date(value) : new Date();
+  return (isNaN(d) ? new Date() : d).toISOString().split("T")[0];
+};
+
 function buildXml(urls) {
-  const today = new Date().toISOString().split("T")[0];
   const entries = urls
     .map(
       (u) => `  <url>
-    <loc>${SITE_URL}${u.path}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${escapeXml(SITE_URL + u.path)}</loc>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
@@ -69,20 +93,25 @@ ${entries}
 }
 
 async function main() {
-  const slugs = await getPackageSlugs();
-  const packageRoutes = slugs.map((slug) => ({
-    path: `/packages/${slug}`,
-    changefreq: "monthly",
-    priority: "0.8",
-  }));
+  const today = toDate();
+  const packages = await getPackages();
 
-  const allRoutes = [...staticRoutes, ...packageRoutes];
-  const xml = buildXml(allRoutes);
+  const urls = [
+    ...STATIC_ROUTES.map((r) => ({ ...r, lastmod: today })),
+    ...packages.map((pkg) => ({
+      path: `/packages/${encodeURIComponent(pkg.slug)}`,
+      changefreq: "monthly",
+      priority: "0.8",
+      lastmod: toDate(pkg.updatedAt),
+    })),
+  ];
 
   const outPath = path.join(__dirname, "..", "public", "sitemap.xml");
-  fs.writeFileSync(outPath, xml, "utf-8");
+  fs.writeFileSync(outPath, buildXml(urls), "utf-8");
 
-  console.log(`✅ sitemap.xml written with ${allRoutes.length} URLs -> ${outPath}`);
+  console.log(
+    `✅ sitemap.xml written: ${STATIC_ROUTES.length} fixed pages + ${packages.length} packages`
+  );
 }
 
 main();
