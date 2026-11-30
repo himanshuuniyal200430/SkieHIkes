@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
@@ -50,6 +50,15 @@ const AdminLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { admin, logout } = useAuth();
   const navigate = useNavigate();
+
+  // Keep admin pages out of search results
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    return () => document.head.removeChild(meta);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -124,7 +133,7 @@ const AdminLayout = () => {
         }`}
       >
         <div
-          className="absolute inset-0 bg-[#0a1410]/60"
+          className="absolute inset-0 bg-[#072036]/60"
           onClick={() => setMobileOpen(false)}
         />
         <aside
@@ -154,7 +163,7 @@ const AdminLayout = () => {
           >
             <Menu size={22} />
           </button>
-          <span className="mtk-serif text-[#0A2B4A] text-sm">Matrika Admin</span>
+          <span className="mtk-serif text-[#0A2B4A] text-sm">Trek Skies Admin</span>
           <div className="w-[22px]" />
         </header>
 
