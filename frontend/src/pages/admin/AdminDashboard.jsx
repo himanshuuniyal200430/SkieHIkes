@@ -95,7 +95,7 @@ const AdminDashboard = () => {
           <Link
             key={key}
             to={to}
-            className="mtk-fade-up w-[calc(50%-10px)] sm:w-[calc(33.333%-14px)] bg-white border border-[#0A2B4A]/10 p-5 hover:border-[#F59A1B] transition-colors group"
+            className="mtk-fade-up bg-white border border-[#0A2B4A]/10 p-5 hover:border-[#F59A1B] transition-colors group"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <div className="flex items-start justify-between mb-4">
