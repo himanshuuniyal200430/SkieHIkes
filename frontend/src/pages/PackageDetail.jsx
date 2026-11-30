@@ -436,7 +436,7 @@ const BookingSidebar = ({ pkg, onOpenBooking }) => (
 
       {/* Contact strip folded into the same card instead of a separate dark box */}
       <div className="border-t border-[#0A2B4A]/10 px-6 py-4 flex items-center justify-between mtk-sans">
-        <a href="tel:+91-1265363308" className="flex items-center gap-1.5 text-xs text-[#0A2B4A]/60 hover:text-[#F59A1B] transition-colors">
+        <a href="tel:+919411548183" className="flex items-center gap-1.5 text-xs text-[#0A2B4A]/60 hover:text-[#F59A1B] transition-colors">
           <Phone size={13} /> Call us
         </a>
         <a href="mailto:trekskiesofficial@gmail.com" className="flex items-center gap-1.5 text-xs text-[#0A2B4A]/60 hover:text-[#F59A1B] transition-colors">
