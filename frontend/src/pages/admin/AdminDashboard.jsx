@@ -31,7 +31,7 @@ const statCards = [
 const statusStyles = {
   Pending: 'bg-[#F59A1B]/10 text-[#B86F0A] border-[#F59A1B]/30',
   Approved: 'bg-[#3F6B4F]/10 text-[#3F6B4F] border-[#3F6B4F]/30',
-  Cancelled: 'bg-[#F59A1B]/10 text-[#F59A1B] border-[#F59A1B]/30',
+  Cancelled: 'bg-red-50 text-red-700 border-red-200',
   Completed: 'bg-[#0A2B4A]/10 text-[#0A2B4A] border-[#0A2B4A]/25',
 };
 
