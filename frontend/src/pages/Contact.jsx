@@ -194,7 +194,7 @@ const Contact = () => {
                 </p>
 
                 {error && (
-                  <div className="mb-5 text-sm text-[#F59A1B] bg-[#F59A1B]/5 border border-[#F59A1B]/20 px-4 py-3">
+                  <div className="mb-5 text-sm text-[#B3261E] bg-[#B3261E]/5 border border-[#B3261E]/20 px-4 py-3">
                     {error}
                   </div>
                 )}
@@ -216,7 +216,7 @@ const Contact = () => {
                         }`}
                       />
                       {errors.name && (
-                        <p className="text-xs text-[#F59A1B] mt-1">{errors.name}</p>
+                        <p className="text-xs text-[#B3261E] mt-1">{errors.name}</p>
                       )}
                     </div>
                     <div>
