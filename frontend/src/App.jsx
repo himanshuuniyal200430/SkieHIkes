@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import AdminLayout from './components/layout/AdminLayout';
@@ -14,6 +14,7 @@ import OurTeam from './pages/OurTeam';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import TermsAndConditions from './pages/TermsandCondition';
+import NotFound from './pages/NotFound';
 
 // Admin pages
 import AdminLogin from './pages/admin/AdminLogin';
@@ -25,6 +26,8 @@ import AdminGallery from './pages/admin/AdminGallery';
 import AdminFAQ from './pages/admin/AdminFAQ';
 
 function WhatsAppButton() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) return null; // hide on admin pages
   return (
     <a
       href="https://wa.me/+919411548183"
@@ -77,6 +80,7 @@ function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/termsandconditions" element={<TermsAndConditions/>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route path="/admin/login" element={<AdminLogin />} />
