@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: trekking-backend
+    name: skiehikes-backend
     runtime: node
     rootDir: backend
     buildCommand: npm install
@@ -18,9 +18,13 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
-      - key: EMAIL_USER
+      - key: ADMIN_EMAIL
         sync: false
-      - key: EMAIL_PASS
+      - key: GMAIL_CLIENT_ID
+        sync: false
+      - key: GMAIL_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_REFRESH_TOKEN
         sync: false
       - key: EMAIL_FROM
         sync: false
