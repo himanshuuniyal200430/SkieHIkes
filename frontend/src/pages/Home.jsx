@@ -237,8 +237,8 @@ const HowItWorks = () => {
 const difficultyColor = (level) => {
   switch (level) {
     case 'Easy': return '#3F6B4F';
-    case 'Moderate': return '#F59A1B';
-    case 'Difficult': return '#F59A1B';
+    case 'Moderate': return '#B45309';
+    case 'Difficult': return '#C2410C';
     default: return '#7A2E2E';
   }
 };
