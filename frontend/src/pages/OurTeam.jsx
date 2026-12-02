@@ -22,7 +22,7 @@ const team = [
     name: 'Bablu Chauhan',
     role: 'Founder',
     initials: 'BC',
-    photo: '/team/bablu.png',
+    photo: '/team/bablu.jpg',
     badge: 'Leadership',
   },
   {
@@ -30,7 +30,7 @@ const team = [
     name: 'Nishant Rawat',
     role: 'Operations Manager',
     initials: 'NR',
-    photo: '/team/nishant.png',
+    photo: '/team/nishant.jpg',
     badge: 'Operations',
   },
 ];
